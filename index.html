@@ -33,13 +33,22 @@ iframe[hidden]{display:none}
 <iframe id="f-mer" data-src="https://duckmarket-chile.github.io/duckmarket-parttime/mermas/index.html" allow="camera" hidden></iframe>
 <script>
 const $ = id => document.getElementById(id);
+function ocultarVolverMermas() {
+  // Dentro de Salas no hace falta el enlace "Volver a Proyecto Gestión Salas" de Mermas: se oculta solo en este marco.
+  try {
+    const d = $('f-mer').contentDocument;
+    const s = d.createElement('style');
+    s.textContent = '.volver { display: none !important; }';
+    d.head.appendChild(s);
+  } catch (e) { /* si el navegador no deja, el enlace se queda */ }
+}
 function mostrar(cual) {
   const esRep = cual === 'rep';
   $('f-rep').hidden = !esRep;
   $('f-mer').hidden = esRep;
   $('b-rep').setAttribute('aria-pressed', String(esRep));
   $('b-mer').setAttribute('aria-pressed', String(!esRep));
-  if (!esRep && !$('f-mer').src) $('f-mer').src = $('f-mer').dataset.src; // carga Mermas la primera vez
+  if (!esRep && !$('f-mer').src) { $('f-mer').addEventListener('load', ocultarVolverMermas, { once: true }); $('f-mer').src = $('f-mer').dataset.src; } // carga Mermas la primera vez
 }
 $('b-rep').addEventListener('click', () => mostrar('rep'));
 $('b-mer').addEventListener('click', () => mostrar('mer'));
