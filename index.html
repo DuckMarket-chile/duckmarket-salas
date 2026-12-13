@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12355B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Salas · Reposición y Mermas</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#F4F6F9;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;background:#12355B;color:#fff;padding:8px 14px;flex:0 0 auto}
+header h1{font-size:1rem;margin:0 12px 0 0;font-weight:700;white-space:nowrap}
+nav button{font:inherit;border:0;border-radius:8px;padding:8px 14px;margin-right:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+nav button[aria-pressed="true"]{background:#fff;color:#12355B;font-weight:700}
+iframe{flex:1 1 auto;width:100%;border:0;background:#fff}
+iframe[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Salas · Duck Market</h1>
+  <nav>
+    <button id="b-rep" aria-pressed="true">Reposición</button>
+    <button id="b-mer" aria-pressed="false">Mermas</button>
+  </nav>
+</header>
+<iframe id="f-rep" src="https://duckmarket-chile.github.io/duckmarket-parttime/reposicion/index.html" allow="camera"></iframe>
+<iframe id="f-mer" data-src="https://duckmarket-chile.github.io/duckmarket-parttime/mermas/index.html" allow="camera" hidden></iframe>
+<script>
+const $ = id => document.getElementById(id);
+function mostrar(cual) {
+  const esRep = cual === 'rep';
+  $('f-rep').hidden = !esRep;
+  $('f-mer').hidden = esRep;
+  $('b-rep').setAttribute('aria-pressed', String(esRep));
+  $('b-mer').setAttribute('aria-pressed', String(!esRep));
+  if (!esRep && !$('f-mer').src) $('f-mer').src = $('f-mer').dataset.src; // carga Mermas la primera vez
+}
+$('b-rep').addEventListener('click', () => mostrar('rep'));
+$('b-mer').addEventListener('click', () => mostrar('mer'));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
